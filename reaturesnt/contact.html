@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | Foodie Corner</title>
+<style>
+:root {
+  --primary-color: #1a8699;
+  --secondary-color: #0dc0c0;
+  --accent-color: #ffe082;
+  --bg-light: #fff8f0;
+}
+
+/* ===== GLOBAL RESET ===== */
+* {
+  margin: 0; padding: 0;
+  box-sizing: border-box;
+  font-family: "Noto Sans Bengali", sans-serif;
+  transition: all 0.3s ease;
+}
+
+body {
+  background: url("banner.jpg") no-repeat center center/cover;
+  color: #8b1313;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  animation: bgMove 15s infinite alternate ease-in-out;
+}
+
+/* subtle animated lighting background */
+@keyframes bgMove {
+  0% {filter: brightness(100%) saturate(110%);}
+  50% {filter: brightness(120%) saturate(130%);}
+  100% {filter: brightness(100%) saturate(110%);}
+}
+
+/* ===== NAVIGATION (HOME BUTTON) ===== */
+.navbar {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  z-index: 999;
+}
+
+.navbar a {
+  text-decoration: none;
+  background: linear-gradient(135deg, #0dc0c0, #6c0a99);
+  color: white;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.navbar a:hover {
+  background: linear-gradient(135deg, #520864, #0dc0c0);
+  transform: scale(1.1);
+}
+
+/* ===== CONTACT SECTION ===== */
+.contact-section {
+  text-align: center;
+  padding: 100px 20px 60px;
+  min-height: 100vh;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(8px);
+}
+
+.contact-section h1 {
+  font-size: 36px;
+  color: #ffe082;
+  text-shadow: 0 0 10px rgba(77, 11, 121, 0.6);
+  margin-bottom: 12px;
+}
+
+.contact-section p {
+  color: #fff;
+  margin-bottom: 40px;
+  font-size: 17px;
+}
+
+.contact-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+/* ===== CONTACT BOXES ===== */
+.contact-info, .contact-form {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  padding: 30px;
+  width: 320px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  transition: all 0.4s ease;
+}
+
+.contact-info:hover, .contact-form:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 12px 35px rgba(65, 11, 189, 0.5);
+}
+
+.contact-info h2 {
+  color: #ffe082;
+  margin-bottom: 10px;
+}
+
+.contact-info .info-item {
+  margin: 15px 0;
+  cursor: pointer;
+}
+
+.contact-info i {
+  color: #ffe082;
+  font-size: 22px;
+  transition: transform 0.3s;
+}
+
+.contact-info span {
+  display: none;
+  margin-left: 10px;
+  font-size: 15px;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.contact-info .info-item.show span {
+  display: inline;
+  opacity: 1;
+}
+
+/* ===== SOCIAL ICONS inside contact box ===== */
+.social-inside {
+  margin-top: 20px;
+}
+
+.social-inside a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  color: white;
+  font-size: 22px;
+  margin: 5px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.social-inside a:hover {
+  transform: scale(1.2) rotate(8deg);
+}
+
+.whatsapp {
+  background: linear-gradient(135deg, #75107e, #128C7E);
+}
+.facebook {
+  background: linear-gradient(135deg, #983b98, #1877f2);
+}
+
+/* ===== FORM ===== */
+.contact-form h2 {
+  color: #ffe082;
+  margin-bottom: 15px;
+}
+
+.contact-form input, .contact-form textarea {
+  width: 100%;
+  padding: 10px 14px;
+  margin-bottom: 15px;
+  border: none;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 15px;
+  outline: none;
+}
+
+.contact-form input:focus, .contact-form textarea:focus {
+  box-shadow: 0 0 8px #0a9e67;
+  transform: scale(1.02);
+}
+
+.send-btn {
+  background: linear-gradient(135deg, #0a9e67, #087853);
+  color: #ffffff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.send-btn:hover {
+  background: linear-gradient(135deg, #087853, #0a9e67);
+  transform: scale(1.08);
+}
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  margin-top: 50px;
+  color: #47128d;
+  background: rgba(0,0,0,0.5);
+  padding: 15px;
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+}
+</style>
+
+<!-- Font Awesome Icon -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+
+<!-- 🏠 HOME BUTTON -->
+<div class="navbar">
+  <a href="index.html"><i class="fas fa-home"></i> Home</a>
+</div>
+
+<section class="contact-section">
+  <h1>📞 আমাদের সাথে যোগাযোগ করুন</h1>
+  <p>আপনার যেকোন প্রশ্ন, মতামত বা পরামর্শ জানাতে নিচের ফর্মটি পূরণ করুন।</p>
+  
+  <div class="contact-container">
+    <div class="contact-info">
+      <h2>যোগাযোগের ঠিকানা</h2>
+      
+      <div class="info-item" onclick="this.classList.toggle('show')">
+        <i class="fas fa-map-marker-alt"></i>
+        <span>দিনাজপুর, বাংলাদেশ</span>
+      </div>
+      
+      <div class="info-item" onclick="this.classList.toggle('show')">
+        <i class="fas fa-envelope"></i>
+        <span>info@foodparadise.com</span>
+      </div>
+      
+      <div class="info-item" onclick="this.classList.toggle('show')">
+        <i class="fas fa-phone"></i>
+        <span>+880 1745-123456</span>
+      </div>
+
+      <!-- Social icons inside box -->
+      <div class="social-inside">
+        <a href="https://wa.me/8801745123456" target="_blank" class="whatsapp">
+          <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="https://facebook.com/YourPageName" target="_blank" class="facebook">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- ===== CONTACT FORM ===== -->
+    <form id="contact-form" class="contact-form">
+      <h2>বার্তা পাঠান</h2>
+      <input type="text" name="user_name" placeholder="নাম লিখুন" required>
+      <input type="email" name="user_email" placeholder="ইমেইল লিখুন" required>
+      <textarea name="message" placeholder="আপনার বার্তা..." required></textarea>
+      <button type="submit" class="send-btn">পাঠান</button>
+    </form>
+  </div>
+</section>
+
+<!-- ===== EMAILJS SCRIPT ===== -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+  // ১️⃣ এখানে Public Key বসাও
+  emailjs.init('UzbFfwNr_k-bSirMb'); // আপনার EmailJS Public Key
+
+  // ২️⃣ ফর্ম এলিমেন্ট ধরো
+  const form = document.getElementById('contact-form');
+
+  // ৩️⃣ সাবমিট ইভেন্ট
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+
+    // ৪️⃣ এখানে Service ID ও Template ID বসাও
+    emailjs.sendForm(
+       'service_i7sac71',   // Service ID
+       'template_q27bwdr',  // Template ID
+      form
+    )
+    .then(function(response) {
+      alert('ধন্যবাদ! ✅ আপনার বার্তা পাঠানো হয়েছে।');
+      form.reset();
+    }, function(error) {
+      alert('দুঃখিত, বার্তা পাঠানো সম্ভব হয়নি। আবার চেষ্টা করুন।');
+      console.error('EmailJS Error:', error);
+    });
+  });
+</script>
+
+<footer>© 2025 Food Paradise | Designed with ❤️ by Mitul</footer>
+</body>
+</html>

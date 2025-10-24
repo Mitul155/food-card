@@ -1,0 +1,559 @@
+/* =========================================================
+   🍽️ RESTAURANT WEBSITE - STYLE.CSS
+   Author: Mitul Rahman
+   Description: Modern responsive restaurant UI with menu, contact & more
+   ========================================================= */
+
+/* ========== ROOT COLORS ========== */
+:root {
+  --primary-color: #520e5f;
+  --secondary-color: #1c375f;
+  --accent-color: #ffe082;
+  --bg-light: #fff8f0;
+  --bg-dark: #1c1c1c;
+  --text-light: #333;
+  --text-dark: #f1f1f1;
+  --card-light: #fff;
+  --card-dark: #2b2b2b;
+}
+
+/* ========== GLOBAL RESET ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Noto Sans Bengali", sans-serif;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+body {
+  background: var(--bg-light);
+  color: var(--text-light);
+  line-height: 1.6;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* ========== DARK MODE ========== */
+body.dark-mode {
+  background: var(--bg-dark);
+  color: var(--text-dark);
+}
+
+.navbar,
+footer {
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* =========================================================
+   🌐 NAVBAR SECTION
+   ========================================================= */
+   .btn {
+  background: transparent;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: white;
+  transition: transform 0.5s ease, color 0.5s ease;
+}
+
+.btn:hover {
+  transform: rotate(360deg) scale(1.2);
+  color: #ffe082; /* হালকা ইয়েলো/Accent color */
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  padding: 15px 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.logo {
+  font-size: 22px;
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links li a {
+  color: #13d865;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.nav-links li a:hover {
+  color: var(--accent-color);
+  transform: scale(1.1);
+}
+
+/* Dark Mode Navbar Links */
+body.dark-mode .nav-links li a {
+  color: #7af741;
+}
+
+/* =========================================================
+   🏠 HERO SECTION (Home Page)
+   ========================================================= */
+.hero {
+  text-align: center;
+  padding: 80px 20px 60px 20px;
+}
+
+.hero h1 {
+  font-size: 36px;
+  color: var(--primary-color);
+  margin-bottom: 15px;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+}
+
+.hero p {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.hero .btn {
+  background: var(--primary-color);
+  color: #fff;
+  padding: 12px 25px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.hero .btn:hover {
+  background: var(--secondary-color);
+  transform: scale(1.05);
+}
+
+/* =========================================================
+   🏷️ HEADINGS
+   ========================================================= */
+h1 {
+  font-size: 28px;
+  color: var(--primary-color);
+  text-align: center;
+  margin: 20px 0 10px 0;
+  text-shadow: 1px 1px 3px rgba(172, 18, 18, 0.678);
+}
+
+h2 {
+  font-size: 20px;
+  color: rgb(22, 89, 165);
+  text-align: center;
+  margin-bottom: 25px;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+}
+
+/* =========================================================
+   🔍 SEARCH BAR
+   ========================================================= */
+.search-container {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+#searchInput {
+  width: 80%;
+  max-width: 400px;
+  padding: 12px 15px;
+  border: 2px solid var(--primary-color);
+  border-radius: 30px;
+  font-size: 16px;
+  outline: none;
+}
+
+#searchInput:focus {
+  box-shadow: 0 0 10px rgba(10,158,103,0.3);
+  border-color: var(--secondary-color);
+}
+
+/* =========================================================
+   🍱 CATEGORY FILTER
+   ========================================================= */
+.filter-buttons {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.filter-btn {
+  background: var(--primary-color);
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  margin: 5px;
+  border-radius: 25px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+  background: var(--secondary-color);
+  transform: scale(1.05);
+}
+
+.filter-btn.active {
+  background: var(--accent-color);
+  color: var(--secondary-color);
+  font-weight: bold;
+}
+
+/* =========================================================
+   🍔 MENU CARDS
+   ========================================================= */
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card-light);
+  border-radius: 18px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.3s ease;
+}
+
+body.dark-mode .card {
+  background: var(--card-dark);
+}
+
+.card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.card:hover img {
+  transform: scale(1.05);
+}
+
+.card-content {
+  padding: 18px;
+  text-align: center;
+}
+
+.card-content h3 {
+  font-size: 20px;
+  color: #2c3e50;
+  margin-bottom: 6px;
+  transition: color 0.3s ease;
+}
+
+body.dark-mode .card-content h3 {
+  color: #f1f1f1;
+}
+
+.price {
+  color: #e67e22;
+  font-weight: bold;
+  font-size: 17px;
+}
+
+/* =========================================================
+   🪟 MODAL POPUP
+   ========================================================= */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  backdrop-filter: blur(3px);
+}
+
+.modal-content {
+  background: var(--card-light);
+  border-radius: 16px;
+  padding: 25px;
+  max-width: 420px;
+  width: 90%;
+  text-align: center;
+  animation: zoomIn 0.35s ease;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+body.dark-mode .modal-content {
+  background: var(--card-dark);
+  color: #f1f1f1;
+}
+
+.modal-content img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.close-btn {
+  background: linear-gradient(90deg, #ff7043, #ff3d00);
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 15px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.close-btn:hover {
+  background: linear-gradient(90deg, #ff3d00, #ff7043);
+  transform: scale(1.05);
+}
+
+/* =========================================================
+   📩 CONTACT FORM
+   ========================================================= */
+.contact-section {
+  max-width: 600px;
+  margin: 50px auto;
+  text-align: center;
+}
+
+.contact-section input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px 15px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: 2px solid var(--primary-color);
+  outline: none;
+}
+
+.contact-section input:focus,
+.contact-form textarea:focus {
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 10px rgba(10,158,103,0.3);
+}
+
+.contact-form button {
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 25px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.contact-form button:hover {
+  background: var(--secondary-color);
+  transform: scale(1.05);
+}
+
+/* =========================================================
+   ⚓ FOOTER
+   ========================================================= */
+footer {
+  text-align: center;
+  padding: 20px 10px;
+  background: var(--primary-color);
+  color: white;
+  font-size: 14px;
+  border-radius: 12px;
+  box-shadow: 0 -3px 8px rgba(0,0,0,0.15);
+  margin-top: 40px;
+}
+
+/* =========================================================
+   🎞️ ANIMATIONS
+   ========================================================= */
+@keyframes zoomIn {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* =========================================================
+   🍜 MENU PAGE BACKGROUND
+   ========================================================= */
+body.menu-page {
+  background: url("banner.jpg") no-repeat center center fixed;
+  background-size: cover;
+  backdrop-filter: blur(2px);
+  color: #fff;
+}
+
+body.menu-page::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: -1;
+}
+/* =========================================================
+   🍜 MENU PAGE BACKGROUND + LIGHTING EFFECT
+   ========================================================= */
+body.menu-page {
+  background: url("banner.jpg") no-repeat center center fixed;
+  background-size: cover;
+  color: #fff;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* হালকা কালচে ব্লার লেয়ার (image-এর উপরে) */
+body.menu-page::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(2px);
+  z-index: -1;
+}
+
+/* =========================================================
+   🍱 MENU CARDS WITH PURPLE LIGHT EFFECT
+   ========================================================= */
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  max-width: 1100px;
+  margin: 60px auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* কার্ডের মূল স্টাইল */
+.card {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(171, 71, 188, 0.2); /* বেগুনি হালকা ছায়া */
+  overflow: hidden;
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+/* hover করলে glow effect বাড়বে */
+.card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 0 35px rgba(186, 104, 200, 0.55);
+  background: linear-gradient(145deg, rgba(171, 71, 188, 0.2), rgba(255, 255, 255, 0.05));
+}
+
+/* কার্ডের ছবি */
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.card:hover img {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+/* কার্ড কন্টেন্ট */
+/* ========== IMAGE GALLERY / SLIDER ========== */
+.gallery-section {
+  text-align: center;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #fffaf0, #eafaf5);
+}
+
+.gallery-section h2 {
+  font-size: 24px;
+  color: #0d8060;
+  margin-bottom: 20px;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.15);
+  letter-spacing: 1px;
+}
+
+/* Slider container */
+.slider {
+  position: relative;
+  max-width: 650px;   /* ← ছোট করা হয়েছে */
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 18px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(6px);
+}
+
+/* Image container */
+.slides {
+  display: flex;
+  transition: transform 0.6s ease-in-out;
+}
+
+/* Individual image */
+.slides img {
+  width: 100%;
+  height: 350px;   /* ← নির্দিষ্ট উচ্চতা */
+  object-fit: cover;
+  border-radius: 18px;
+  filter: brightness(0.95);
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.slides img:hover {
+  transform: scale(1.03);
+  filter: brightness(1);
+}
+
+/* Navigation buttons */
+.prev, .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  font-size: 18px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.prev:hover, .next:hover {
+  background: rgba(0,0,0,0.7);
+}
+
+.prev { left: 12px; }
+.next { right: 12px; }
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .slider {
+    max-width: 95%;
+  }
+
+  .slides img {
+    height: 250px;
+  }
+}

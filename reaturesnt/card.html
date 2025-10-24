@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🛒 আপনার কার্ট | Mitul’s Kitchen</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #1a8699;
+      --accent: #ffe082;
+      --bg: #fff8f0;
+      --card-bg: rgba(255, 255, 255, 0.2);
+    }
+
+    body {
+      font-family: "Noto Sans Bengali", sans-serif;
+      background: url("banner.jpg") no-repeat center center/cover;
+      color: #fff;
+      min-height: 100vh;
+      backdrop-filter: blur(6px);
+      animation: glow 12s infinite alternate;
+      margin: 0;
+    }
+
+    @keyframes glow {
+      0% { filter: brightness(100%); }
+      100% { filter: brightness(120%); }
+    }
+
+    header {
+      background: rgba(0, 0, 0, 0.4);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      font-size: 22px;
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    h1 {
+      text-align: center;
+      color: var(--accent);
+      margin-top: 30px;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+    }
+
+    .cart-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 40px auto;
+      width: 90%;
+      max-width: 700px;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 15px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      margin-bottom: 15px;
+      transition: all 0.3s;
+    }
+
+    .cart-item:hover {
+      transform: scale(1.02);
+      background: rgba(255,255,255,0.2);
+    }
+
+    .cart-item img {
+      width: 60px;
+      height: 60px;
+      border-radius: 10px;
+      object-fit: cover;
+      margin-right: 15px;
+    }
+
+    .item-info {
+      display: flex;
+      align-items: center;
+      flex: 1;
+    }
+
+    .item-name {
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--accent);
+    }
+
+    .item-price {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .remove-btn {
+      background: linear-gradient(135deg, #ff5757, #d32f2f);
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .remove-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .total {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+      color: var(--accent);
+    }
+
+    .checkout-btn {
+      margin-top: 25px;
+      background: linear-gradient(135deg, #0a9e67, #087853);
+      color: #fff;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .checkout-btn:hover {
+      transform: scale(1.1);
+      background: linear-gradient(135deg, #087853, #0a9e67);
+    }
+
+    footer {
+      text-align: center;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 12px;
+      color: #fff;
+      margin-top: 40px;
+      border-radius: 10px;
+      backdrop-filter: blur(6px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <div class="logo">🍽️ Mitul’s Kitchen</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">🏠 Home</a></li>
+        <li><a href="menu.html">🍲 Menu</a></li>
+        <li><a href="contact.html">📞 Contact</a></li>
+        <li><a href="cart.html">🛒 Cart</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Cart Section -->
+  <h1>🛒 আপনার কার্ট</h1>
+  <div class="cart-container">
+    <div class="cart-item">
+      <div class="item-info">
+        <img src="image1.png" alt="Bargar">
+        <div>
+          <div class="item-name">Bargar</div>
+          <div class="item-price">৳180</div>
+        </div>
+      </div>
+      <button class="remove-btn">Remove</button>
+    </div>
+
+    <div class="cart-item">
+      <div class="item-info">
+        <img src="image2.png" alt="Biriyani">
+        <div>
+          <div class="item-name">Biriyani</div>
+          <div class="item-price">৳220</div>
+        </div>
+      </div>
+      <button class="remove-btn">Remove</button>
+    </div>
+
+    <div class="total">মোট: ৳400</div>
+    <button class="checkout-btn">✅ Checkout</button>
+  </div>
+
+  <footer>
+    © 2025 Mitul’s Kitchen | Designed with ❤️ by Mitul
+  </footer>
+
+</body>
+</html>

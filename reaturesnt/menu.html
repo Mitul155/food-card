@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu | Foodie Corner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <body class="menu-page">
+</body>
+
+
+  <!-- ===== NAVBAR ===== -->
+  <header>
+    <nav class="navbar">
+      <button onclick="toggleDarkMode()" class="btn" id="darkToggle">🌙</button>
+
+
+      <div class="logo">🍽️ Foodie Corner</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        
+      </ul>
+    </nav>
+  </header>
+
+  
+  <h2>Welcome to Our Food Corner 😋</h2>
+  <h2>OUR ITEM</h2>
+
+  <!-- ===== SEARCH BAR ===== -->
+  <div class="search-container">
+    <input type="text" id="searchInput" placeholder="🔍 খাবারের নাম লিখে সার্চ করুন..." onkeyup="filterMenu()">
+  </div>
+
+  <!-- ===== CATEGORY FILTER ===== -->
+  <div class="filter-buttons">
+    <button class="filter-btn active" onclick="filterCategory('all')">সব</button>
+    <button class="filter-btn" onclick="filterCategory('rice')">🍛 রাইস</button>
+    <button class="filter-btn" onclick="filterCategory('snack')">🍔 স্ন্যাকস</button>
+    <button class="filter-btn" onclick="filterCategory('drink')">🥤 ড্রিঙ্কস</button>
+  </div>
+
+  <!-- ===== MENU CARDS ===== -->
+  <div class="menu">
+    <div class="card" data-category="rice" onclick="showDetails('Biriyani', 'সুগন্ধি বাসমতী চাল, মুরগি ও মসলার মিশ্রণে রান্না করা আমাদের বিশেষ Biriyani।', 'image2.png', '৳220')">
+      <img src="image2.png" alt="Biriyani">
+      <div class="card-content">
+        <h3>Biriyani</h3>
+        <p class="price">৳220</p>
+        
+      </div>
+    </div>
+
+    <div class="card" data-category="snack" onclick="showDetails('Bargar', 'চিজ, লেটুস ও স্পেশাল সস সহ হোমমেড বিফ Bargar।', 'image1.png', '৳180')">
+      <img src="image1.png" alt="Bargar">
+      <div class="card-content">
+        <h3>Bargar</h3>
+        <p class="price">৳180</p>
+        
+      </div>
+    </div>
+
+    <div class="card" data-category="snack" onclick="showDetails('Chiken Pasta', 'ক্রিমি সস এবং মসলাদার চিকেনের দারুণ কম্বিনেশন।', 'image3.png', '৳150')">
+      <img src="image3.png" alt="Chiken Pasta">
+      <div class="card-content">
+        <h3>Chiken Pasta</h3>
+        <p class="price">৳150</p>
+        
+      </div>
+    </div>
+
+    <div class="card" data-category="rice" onclick="showDetails('Fried Rice', 'ডিম, সবজি ও চিকেনসহ দারুন Fried Rice।', 'image4.png', '৳200')">
+      <img src="image4.png" alt="Fried Rice">
+      <div class="card-content">
+        <h3>Fried Rice</h3>
+        <p class="price">৳200</p>
+        
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL ===== -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <img id="modal-img" src="" alt="">
+      <h2 id="modal-title"></h2>
+      <p id="modal-desc"></p>
+      <p class="price" id="modal-price"></p>
+      <button class="close-btn" onclick="closeModal()">বন্ধ করুন</button>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>🍴 Developed by <strong>Mitul’s Kitchen</strong> | © 2025 All Rights Reserved</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
